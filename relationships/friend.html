@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f7d52">
+<title>谁在消耗你的精力</title>
+<style>
+:root{
+  --accent:#4f7d52;
+  --accent-soft:#ecf3ec;
+  --ink:#1b201d;
+  --muted:#79827c;
+  --line:#e8ebe6;
+  --bg:#f5f6f2;
+  --card:#fff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;padding:22px 22px 46px;display:flex;flex-direction:column}
+.screen{animation:in .34s cubic-bezier(.2,.7,.3,1) both;display:flex;flex-direction:column;min-height:calc(100vh - 68px)}
+@keyframes in{from{transform:translateY(10px)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion: reduce){.screen{animation:none}}
+
+/* ---------- cover ---------- */
+.topbar{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);letter-spacing:.08em}
+.brand{display:flex;align-items:center;gap:7px}
+.dotmark{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.art{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:44px 0 30px;align-items:center;justify-items:center}
+.art i{display:block;width:10px;height:10px;border-radius:50%;background:#d9ded6}
+.art i.b{background:var(--accent);width:16px;height:16px}
+.art i.m{background:var(--accent);opacity:.28;width:12px;height:12px}
+h1{font-size:32px;line-height:1.32;letter-spacing:-.5px;margin:0 0 14px;font-weight:700}
+.sub{font-size:15px;color:var(--muted);margin:0 0 34px;line-height:1.8}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:38px}
+.chip{font-size:12px;color:var(--accent);background:var(--accent-soft);padding:6px 12px;border-radius:999px;letter-spacing:.02em}
+.btn{
+  display:block;width:100%;border:0;border-radius:14px;padding:17px;
+  font-size:16px;font-weight:600;letter-spacing:.03em;cursor:pointer;
+  background:var(--accent);color:#fff;font-family:inherit;
+  transition:transform .12s ease,opacity .12s;
+}
+.btn:active{transform:scale(.985);opacity:.92}
+.btn.ghost{background:transparent;color:var(--muted);font-weight:400;font-size:14px;padding:14px}
+.btn.line{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btnrow{display:flex;gap:10px}
+.btnrow .btn{flex:1}
+.foot{margin-top:auto;padding-top:34px;font-size:11px;color:#a7aea8;line-height:1.7}
+
+/* ---------- intro ---------- */
+.kicker{font-size:11px;letter-spacing:.18em;color:var(--accent);margin:26px 0 12px}
+h2{font-size:24px;margin:0 0 16px;line-height:1.4;letter-spacing:-.3px}
+.lead{font-size:15.5px;line-height:1.95;margin:0 0 18px}
+.lead strong{color:var(--accent);font-weight:600}
+.dimcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.dimcard .dn{font-size:14px;font-weight:600;margin-bottom:4px}
+.dimcard .dd{font-size:13px;color:var(--muted);line-height:1.7}
+.rule{height:1px;background:var(--line);margin:26px 0}
+.hint{font-size:13px;color:var(--muted);line-height:1.9;margin:0 0 10px;padding-left:14px;position:relative}
+.hint:before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+
+/* ---------- qiuz ---------- */
+.qhead{display:flex;align-items:center;gap:14px;margin-bottom:36px;padding-top:8px}
+.pbar{flex:1;height:3px;background:#e2e6e0;border-radius:2px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--accent);border-radius:2px;transition:width .35s ease}
+.qno{font-size:12px;color:var(--muted);letter-spacing:.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qtext{font-size:20px;line-height:1.62;font-weight:600;letter-spacing:-.2px;margin:0 0 30px;min-height:60px}
+.opts{list-style:none;margin:0 0 auto;padding:0}
+.opts li{margin-bottom:10px}
+.opt{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:13px;
+  padding:16px 17px;font-size:15px;line-height:1.5;color:var(--ink);
+  font-family:inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .1s;
+}
+.opt:active{transform:scale(.99)}
+.opt.on{border-color:var(--accent);background:var(--accent-soft)}
+.opt .idx{
+  flex:0 0 22px;height:22px;border-radius:50%;border:1px solid #cfd6cf;
+  display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);
+}
+.opt.on .idx{background:var(--accent);border-color:var(--accent);color:#fff}
+.qfoot{margin-top:26px;display:flex;justify-content:space-between;align-items:center}
+.linkbtn{background:none;border:0;color:var(--muted);font-size:13px;font-family:inherit;cursor:pointer;padding:10px 0}
+.linkbtn[disabled]{opacity:.3}
+
+/* ---------- result ---------- */
+.rtop{text-align:center;margin:14px 0 30px}
+.rkicker{font-size:11px;letter-spacing:.2em;color:var(--muted);margin-bottom:16px}
+.rtitle{font-size:15px;color:var(--muted);margin-bottom:12px}
+.rname{font-size:44px;line-height:1.24;font-weight:700;color:var(--accent);letter-spacing:-1px;margin:0 0 12px}
+.rtag{display:inline-block;font-size:13px;color:var(--accent);background:var(--accent-soft);padding:6px 14px;border-radius:999px}
+.rdesc{font-size:15px;line-height:1.95;margin:24px 0 0;text-align:left}
+.sec{margin-top:34px}
+.sech{font-size:11px;letter-spacing:.18em;color:var(--accent);margin-bottom:14px}
+.bar-row{margin-bottom:16px}
+.bar-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}
+.bar-label b{font-weight:500}
+.bar-label span{color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:7px;background:#e9ece6;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px;width:0;transition:width .9s cubic-bezier(.2,.7,.3,1)}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:14px;line-height:1.9}
+.note b{color:var(--accent);font-weight:600}
+.tips{list-style:none;padding:0;margin:0;counter-reset:t}
+.tips li{
+  counter-increment:t;position:relative;padding-left:38px;margin-bottom:16px;
+  font-size:14.5px;line-height:1.85;
+}
+.tips li:before{
+  content:counter(t,decimal-leading-zero);position:absolute;left:0;top:2px;
+  font-size:11px;color:var(--accent);font-weight:600;letter-spacing:.05em;
+  border:1px solid var(--accent);border-radius:50%;width:24px;height:24px;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ---------- overlay ---------- */
+.ov{position:fixed;inset:0;background:rgba(20,24,21,.9);display:flex;align-items:center;justify-content:center;padding:16px;z-index:99;overflow:auto}
+.ov img{max-width:100%;max-height:82vh;border-radius:12px;display:block}
+.ovtip{position:fixed;bottom:22px;left:0;right:0;text-align:center;color:#fff;font-size:13px;opacity:.85}
+.ovclose{position:fixed;top:16px;right:18px;color:#fff;font-size:26px;background:none;border:0;cursor:pointer;line-height:1;font-family:inherit}
+</style>
+</head>
+<body>
+<div id="app" class="wrap"></div>
+<script>var TEST = {"id":"friend","file":"friend.html","kicker":"社交自测 · 选一个人","title":"谁在消耗你的精力","sub":"选一个让你\"聊完就累\"的人，<br>28 道题，看清这段友情的收支。","accent":"#4f7d52","accent2":"#ecf3ec","mode":"type","intro":{"lead":"先选一个人：那个你<strong>聊完总觉得累</strong>的朋友。","body":"友情也会失衡，只是它没有名分，所以更难说出口。判断标准很朴素：他是只在需要时出现，还是把你的情绪当垃圾桶；他会不会踩你的边界，你需要的时候他在不在。四个方向里，只要有两项长期偏高，这段关系就在单向抽你的电。","dims":[{"n":"索取程度","d":"他找你，是不是基本都为了要东西、要帮忙。"},{"n":"情绪倾倒","d":"他是不是把你当垃圾桶，从不问你怎么样。"},{"n":"边界侵入","d":"他会不会打听、评论、替你决定，甚至拿你的事去说。"},{"n":"支持缺失","d":"你需要人的时候，他通常在哪里。"}],"howto":["先在心里选定一个人，全程只答他，不要换来换去。","按最近一年的实际相处答，不按你们曾经多好答。","\"他可能不是故意的\"不能加分，行为本身就是答案。"],"note":"本测试用于观察某段具体关系，不构成对任何人的评价。友情可以调整距离，不必非要决裂。"},"dims":[{"n":"索取程度"},{"n":"情绪倾倒"},{"n":"边界侵入"},{"n":"支持缺失"}],"scale":[["他找你，基本都是有事情要帮忙。",0],["他借过东西，很少主动还。",0],["他只在需要的时候出现。",0],["帮了他，他很少说谢谢。",0],["你的时间，他不太当回事。",0],["一聊天，他就开始抱怨。",1],["你说你也累，他继续说自己的。",1],["他很少问你最近怎么样。",1],["他会在半夜给你发很长的语音。",1],["你给建议他不听，只要安慰。",1],["他会打听你的收入或感情细节。",2],["他会评论你的选择，而且说得很直接。",2],["他没经过你同意就用你的东西或信息。",2],["他会在别人面前讲你的事。",2],["你不说，他会一直追问。",2],["你有事的时候，他常常不在。",3],["你有了好消息，他不太高兴。",3],["你难受的时候，他会转开话题。",3],["你需要他的时候，他总说忙。",3],["你遇到困难，他很久以后才知道。",3]],"scen":[{"q":"你最近很累，跟他说。","o":[{"t":"他问你还好吗，还帮你分担了一点","p":[]},{"t":"他说\"我更累\"","p":[[1,3]]},{"t":"他继续讲自己的事","p":[[1,3],[3,2]]},{"t":"他说\"那你早点睡\"，然后就没消息了","p":[[3,2]]}]},{"q":"你要搬家。","o":[{"t":"他主动来帮","p":[]},{"t":"他说\"可惜我有事\"","p":[[3,3]]},{"t":"他来了，全程抱怨","p":[[0,2]]},{"t":"他没来，事后问了一句","p":[[3,2]]}]},{"q":"他半夜给你发很长的语音抱怨。","o":[{"t":"你愿意听，他也知道分寸","p":[]},{"t":"你听完，他从不问你怎么样","p":[[1,3]]},{"t":"你不回，他就一直发","p":[[1,2],[2,2]]},{"t":"你回了，他第二天像没发生过","p":[[0,1]]}]},{"q":"他问你月收入多少。","o":[{"t":"你们什么都能聊，他知道分寸","p":[]},{"t":"他追问细节","p":[[2,3]]},{"t":"他说\"你肯定不止这点\"","p":[[2,3],[3,2]]},{"t":"他拿去跟别人说了","p":[[2,3]]}]},{"q":"你拒绝了他一个请求。","o":[{"t":"他说没关系","p":[]},{"t":"他冷你几天","p":[[1,2]]},{"t":"他说\"算了，我找别人\"","p":[[0,2]]},{"t":"他到处说你不够朋友","p":[[2,3]]}]},{"q":"你升职了。","o":[{"t":"他真心替你高兴","p":[]},{"t":"他说\"你们公司真好混\"","p":[[3,3]]},{"t":"他说\"那以后你请客\"","p":[[0,2]]},{"t":"他换了个话题","p":[[3,2]]}]},{"q":"你需要人陪你去医院。","o":[{"t":"他陪着","p":[]},{"t":"他说\"我请假不方便\"","p":[[3,3]]},{"t":"他来了，一路上讲自己的事","p":[[1,2]]},{"t":"他答应了，然后临时放你鸽子","p":[[3,3]]}]},{"q":"这段友情里，你的感受。","o":[{"t":"轻松，能开玩笑也能说真话","p":[]},{"t":"每次聊完都更累","p":[[1,3]]},{"t":"不太敢拒绝他","p":[[2,2]]},{"t":"你在他那里得不到什么","p":[[3,2]]}]}],"types":[{"name":"索取型","tag":"他找你，多半是有事","desc":"这段关系里，他的需求是主线：要帮忙、要资源、要你出面。你给的时候他接得很快，你需要的时候他不太在。这种关系最伤人的不是他索取，而是你会慢慢觉得\"朋友就是这样\"——于是把单向付出当成理所当然。","tips":["下一次他开口，先说自己现在的情况，再决定帮不帮。不必立刻答应。","列出最近五次互动：谁发起、谁获益。数字比感觉清楚。","不用决裂，把\"随叫随到\"改成\"我有空再说\"，关系自己会重新定价。"]},{"name":"情绪倾倒型","tag":"你是他的垃圾桶，不是朋友","desc":"他跟你聊天的主要内容是抱怨，而且从不需要解决方案，只需要一个听众。你听完一晚上，他没问过你一句最近怎么样。这类关系最消耗人的地方在于：你在持续接收负面情绪，却得不到任何回流，久了会真的觉得疲惫、低落。","tips":["设时限：听十分钟，然后说\"我得去忙了\"。时限不是冷漠，是自保。","把话题推回去：你觉得可以怎么处理？让他自己承担一点思考。","如果每次聊完你都情绪低落，减少频率，而不是增加忍耐。"]},{"name":"越界型","tag":"他关心你，但越过了线","desc":"他会打听你的收入、评论你的选择、用你的东西、在别人面前讲你的事。他可能真的觉得这是\"关系好\"，但结果是你在跟他相处时开始设防：有些事不敢说，有些东西不敢放。一段让你需要设防的友情，已经变形了。","tips":["用陈述句划界：这件事我不想聊。不解释，不辩论。","越界的人最怕\"明确\"。说一次，看他收敛还是反问\"你怎么这么敏感\"。","涉及隐私外传，直接说清后果。真正的朋友会道歉，不会怪你计较。"]},{"name":"单向型","tag":"你需要的时候，他不在","desc":"他未必索取，也未必踩线，但关键时刻总是缺席：你搬家他说有事，你升职他换话题，你生病他很久以后才知道。这种关系看着平和，实际上你在里面是孤独的。友情不是必须互相麻烦，但至少要在场。","tips":["先判断是\"他不能\"还是\"他不想\"。长期只在顺境出现的朋友，是玩伴，不是支撑。","把期待降到位：把他从\"能靠的人\"移到\"能聊天的人\"，你会轻松很多。","把力气花在会在场的人身上。友情的容量有限，别全给不在的人。"]}],"dimNote":[{"h":"他找你的动机高度集中在\"需要\"。关系成了资源通道。","l":"他找你不全是为了要东西。这段关系里还有纯粹的相处。"},{"h":"他的情绪大量倒给你，却很少接你的。你在做单向的情绪劳动。","l":"他会问你怎么了，也接得住。情绪是双向流动的。"},{"h":"他会打听、评论、代你决定，甚至把你的私事说出去。","l":"他知道边界在哪，不会越过去。这本身就是尊重。"},{"h":"你需要人的时候，他基本不在。这段关系的支撑是单向的。","l":"你需要的时候他在。这是朋友这两个字最实在的部分。"}]};</script>
+<script>
+(function(){
+  var T = TEST;
+  var KEY = 'dt_' + T.id + '_v1';
+  var app = document.getElementById('app');
+  var st = null;
+  var LIKERT = T.scaleLabels || ['完全不符合','不太符合','说不清','比较符合','完全符合'];
+  var KICK = (T.kicker || '关系自测 · 测他').split(' · ');
+  var BRAND = KICK[0] || '关系自测';
+  var TAG = KICK[1] || '';
+
+  function read(){ try{ var s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; }catch(e){ return null; } }
+  function write(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
+  function wipe(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+
+  function total(){ return T.scale.length + T.scen.length; }
+
+  function render(html){ app.innerHTML = '<div class="screen">' + html + '</div>'; }
+
+  /* ---------------- cover ---------------- */
+  function cover(){
+    var dots = '';
+    for (var i=0;i<18;i++){
+      var cls = (i===8) ? 'b' : (i%5===0||i===12 ? 'm' : '');
+      dots += '<i class="'+cls+'"></i>';
+    }
+    render(
+      '<div class="topbar"><div class="brand"><span class="dotmark"></span><span>'+BRAND+'</span></div><span>'+TAG+'</span></div>'+
+      '<div class="art">'+dots+'</div>'+
+      '<h1>'+T.title+'</h1>'+
+      '<p class="sub">'+T.sub+'</p>'+
+      '<div class="meta">'+
+        '<span class="chip">'+total()+' 题</span>'+
+        '<span class="chip">约 5 分钟</span>'+
+        '<span class="chip">测的是他</span>'+
+      '</div>'+
+      '<button class="btn" data-act="start">开始测试</button>'+
+      '<button class="btn ghost" data-act="intro">先看看这个测试测什么</button>'+
+      '<div class="foot">本测试用于自我参考，不构成心理诊断或专业评估。<br>结果基于你对他行为的观察，请按最近三个月的真实情况作答。</div>'
+    );
+  }
+
+  /* ---------------- intro ---------------- */
+  function intro(){
+    var dims = T.intro.dims.map(function(d){
+      return '<div class="dimcard"><div class="dn">'+d.n+'</div><div class="dd">'+d.d+'</div></div>';
+    }).join('');
+    var how = (T.intro.howto||[]).map(function(x){ return '<p class="hint">'+x+'</p>'; }).join('');
+    render(
+      '<div class="topbar"><div class="brand"><span class="dotmark"></span><span>'+BRAND+'</span></div><span>'+TAG+'</span></div>'+
+      '<div class="kicker">测 试 说 明</div>'+
+      '<h2>这个测试，测的是什么</h2>'+
+      '<p class="lead">'+T.intro.lead+'</p>'+
+      '<p class="lead">'+T.intro.body+'</p>'+
+      '<div class="rule"></div>'+
+      '<div class="kicker">四 个 维 度</div>'+
+      dims+
+      '<div class="rule"></div>'+
+      '<div class="kicker">怎 么 答</div>'+
+      how+
+      '<button class="btn" data-act="start" style="margin-top:24px">开始答题</button>'+
+      '<button class="btn ghost" data-act="home">返回首页</button>'+
+      '<div class="foot">'+T.intro.note+'</div>'
+    );
+  }
+
+  /* ---------------- resume ---------------- */
+  function resume(s){
+    render(
+      '<div class="topbar"><div class="brand"><span class="dotmark"></span><span>'+BRAND+'</span></div><span>'+TAG+'</span></div>'+
+      '<div class="kicker">继 续 上 次</div>'+
+      '<h2>你上次答到第 '+(s.i+1)+' 题</h2>'+
+      '<p class="lead">可以接着上次的地方继续，也可以回首页重新开始。</p>'+
+      '<button class="btn" data-act="resume" style="margin-top:20px">继续答题</button>'+
+      '<button class="btn line" data-act="home" style="margin-top:10px">回首页（重新开始）</button>'+
+      '<div class="foot">'+T.intro.note+'</div>'
+    );
+  }
+
+  /* ---------------- quiz ---------------- */
+  function quiz(){
+    var q = cur();
+    var n = st.i + 1;
+    var pct = Math.round(st.i / total() * 100);
+    var body = q.o ? scenOptions(q) : scaleOptions(q);
+    render(
+      '<div class="qhead"><div class="pbar"><i style="width:'+pct+'%"></i></div><div class="qno">'+n+' / '+total()+'</div></div>'+
+      '<p class="qtext">'+q.q+'</p>'+
+      '<ul class="opts">'+body+'</ul>'+
+      '<div class="qfoot">'+
+        '<button class="linkbtn" data-act="prev" '+(st.i===0?'disabled':'')+'>← 上一题</button>'+
+        '<button class="linkbtn" data-act="home">回首页</button>'+
+      '</div>'
+    );
+    Array.prototype.forEach.call(app.querySelectorAll('.opt'), function(b){
+      b.addEventListener('click', function(){
+        var idx = +b.getAttribute('data-opt');
+        st.ans[st.i] = idx;
+        write(st);
+        if (st.i < total()-1){ st.i++; write(st); }
+        else { st.done = true; write(st); }
+        setTimeout(function(){
+          if (st.done) result(); else quiz();
+        }, 130);
+      });
+    });
+  }
+  function scaleOptions(q){
+    var cur = st.ans[st.i];
+    return LIKERT.map(function(t,i){
+      return '<li><button class="opt '+(cur===i?'on':'')+'" data-opt="'+i+'"><span class="idx">'+String.fromCharCode(65+i)+'</span><span>'+t+'</span></button></li>';
+    }).join('');
+  }
+  function scenOptions(q){
+    var cur = st.ans[st.i];
+    return q.o.map(function(op,i){
+      return '<li><button class="opt '+(cur===i?'on':'')+'" data-opt="'+i+'"><span class="idx">'+String.fromCharCode(65+i)+'</span><span>'+op.t+'</span></button></li>';
+    }).join('');
+  }
+  function cur(){
+    if (st.i < T.scale.length){
+      var it = T.scale[st.i];
+      return { q: it[0], d: it[1], idx: st.i };
+    }
+    return T.scen[st.i - T.scale.length];
+  }
+
+  /* ---------------- scoring ---------------- */
+  function compute(){
+    var n = T.dims.length;
+    var got = [], max = [];
+    for (var i=0;i<n;i++){ got.push(0); max.push(0); }
+    for (var j=0;j<T.scale.length;j++){
+      var d = T.scale[j][1];
+      max[d] += 4;
+      got[d] += (st.ans[j] || 0);
+    }
+    for (var k=0;k<T.scen.length;k++){
+      var item = T.scen[k];
+      var pick = st.ans[T.scale.length + k];
+      if (typeof pick !== 'number' || pick < 0 || pick >= item.o.length) pick = 0;
+      for (var d2=0; d2<n; d2++){
+        var best = 0;
+        for (var o=0;o<item.o.length;o++){
+          var v = valOf(item.o[o].p, d2);
+          if (v > best) best = v;
+        }
+        max[d2] += best;
+        got[d2] += valOf(item.o[pick].p, d2);
+      }
+    }
+    var pct = [];
+    for (var m=0;m<n;m++){ pct.push(max[m] ? Math.round(got[m]/max[m]*100) : 0); }
+    var sum = 0;
+    for (var z=0;z<n;z++) sum += pct[z];
+    return { pct: pct, overall: Math.round(sum/n) };
+  }
+  function valOf(pairs, d){
+    for (var i=0;i<pairs.length;i++){ if (pairs[i][0] === d) return pairs[i][1]; }
+    return 0;
+  }
+
+  /* ---------------- type picking ---------------- */
+  function pickType(r){
+    var n = r.pct.length, top = 0, i;
+    for (i=1;i<n;i++){ if (r.pct[i] > r.pct[top]) top = i; }
+    if (T.rule === 'attachment'){
+      var close = r.pct[0], anx = r.pct[1], avoid = Math.max(r.pct[2], r.pct[3]);
+      if (anx >= 55 && avoid >= 50) return 3;
+      if (anx >= 55) return 1;
+      if (avoid >= 50 || close < 40) return 2;
+      return 0;
+    }
+    return top;
+  }
+  function intensityOf(r){
+    var m = 0;
+    for (var i=0;i<r.pct.length;i++){ if (r.pct[i] > m) m = r.pct[i]; }
+    return m >= 72 ? '表现很明显' : (m >= 56 ? '表现比较明显' : '有一点，但不严重');
+  }
+
+  /* ---------------- result ---------------- */
+  function result(){
+    var r = compute();
+    var top = pickType(r), bot = 0;
+    for (var i=1;i<r.pct.length;i++){
+      if (r.pct[i] < r.pct[bot]) bot = i;
+    }
+    var name, tag, desc, tips, strength;
+
+    if (T.mode === 'type'){
+      var t = T.types[top];
+      name = t.name; tag = t.tag; desc = t.desc; tips = t.tips;
+      strength = intensityOf(r);
+    } else {
+      var lv = T.levels[0];
+      for (var q=0;q<T.levels.length;q++){
+        if (r.overall >= T.levels[q].min && r.overall <= T.levels[q].max){ lv = T.levels[q]; break; }
+      }
+      name = lv.name; tag = lv.tag; desc = lv.desc; tips = lv.tips;
+      strength = null;
+    }
+
+    var bars = T.dims.map(function(d, i){
+      return '<div class="bar-row"><div class="bar-label"><b>'+d.n+'</b><span>'+r.pct[i]+'</span></div><div class="bar"><i data-w="'+r.pct[i]+'"></i></div></div>';
+    }).join('');
+
+    var mainNote = T.mode === 'type'
+      ? T.dimNote[top].h
+      : '';
+    var tipHtml = tips.map(function(x){ return '<li>'+x+'</li>'; }).join('');
+
+    render(
+      '<div class="topbar"><div class="brand"><span class="dotmark"></span><span>'+BRAND+'</span></div><span>'+TAG+'</span></div>'+
+      '<div class="rtop"><div class="rkicker">测 试 结 果</div><div class="rtitle">'+T.title+'</div>'+
+        '<div class="rname">'+name+'</div><span class="rtag">'+tag+'</span></div>'+
+      '<p class="rdesc">'+desc+'</p>'+
+      (mainNote ? '<div class="sec"><div class="sech">他 的 主 要 特 征</div><div class="note">'+mainNote+'</div></div>' : '')+
+      '<div class="sec"><div class="sech">四 维 得 分'+(strength?' · '+strength:'')+'</div>'+bars+'</div>'+
+      '<div class="sec"><div class="sech">另 外 需 要 注 意</div><div class="note">'+T.dimNote[bot].l+'</div></div>'+
+      '<div class="sec"><div class="sech">接 下 来 可 以 这 样 做</div><ul class="tips">'+tipHtml+'</ul></div>'+
+      '<div class="btnrow" style="margin-top:38px"><button class="btn line" data-act="card">保存结果图</button><button class="btn" data-act="again">再测一次 ↻</button></div>'+
+      '<button class="btn ghost" data-act="home">回到首页</button>'+
+      '<div class="foot">'+T.intro.note+'</div>'
+    );
+
+    setTimeout(function(){
+      Array.prototype.forEach.call(app.querySelectorAll('.bar i'), function(el){
+        el.style.width = el.getAttribute('data-w') + '%';
+      });
+    }, 60);
+
+    window.__R = r;
+  }
+
+  /* ---------------- share card ---------------- */
+  function card(){
+    var r = window.__R; if (!r) return;
+    var top = pickType(r);
+    var name, tag, desc;
+    if (T.mode === 'type'){
+      var t = T.types[top]; name=t.name; tag=t.tag; desc=t.desc;
+    } else {
+      var lv = T.levels[0];
+      for (var q=0;q<T.levels.length;q++){ if (r.overall>=T.levels[q].min && r.overall<=T.levels[q].max){ lv=T.levels[q]; break; } }
+      name=lv.name; tag=lv.tag; desc=lv.desc;
+    }
+
+    var W=750, H=1260, c=document.createElement('canvas');
+    c.width=W; c.height=H;
+    var g=c.getContext('2d');
+    g.fillStyle='#ffffff'; g.fillRect(0,0,W,H);
+    g.fillStyle=T.accent; g.fillRect(0,0,W,12);
+
+    function wrap(text, x, y, maxW, lh, font, color){
+      g.font=font; g.fillStyle=color;
+      var line='', lines=[];
+      for (var i=0;i<text.length;i++){
+        var test=line+text[i];
+        if (g.measureText(test).width>maxW){ lines.push(line); line=text[i]; }
+        else line=test;
+      }
+      lines.push(line);
+      lines.forEach(function(l,i){ g.fillText(l, x, y+i*lh); });
+      return y + lines.length*lh;
+    }
+
+    g.fillStyle=T.accent; g.font='500 26px "PingFang SC","Microsoft YaHei",sans-serif';
+    g.fillText('关 系 自 测', 60, 84);
+
+    var y = wrap(T.title, 60, 152, W-120, 56, '600 42px "PingFang SC","Microsoft YaHei",sans-serif', '#79827c');
+
+    y = Math.max(y, 300);
+    var nm = '700 84px "PingFang SC","Microsoft YaHei",sans-serif';
+    g.font=nm;
+    if (g.measureText(name).width > W-120){
+      nm = '700 62px "PingFang SC","Microsoft YaHei",sans-serif'; g.font=nm;
+    }
+    g.fillStyle=T.accent; g.fillText(name, 60, 360);
+
+    g.fillStyle='rgba(0,0,0,.06)'; g.fillRect(60, 420, W-120, 56);
+    g.fillStyle=T.accent; g.font='400 26px "PingFang SC","Microsoft YaHei",sans-serif';
+    g.fillText(tag, 82, 456);
+
+    y = wrap(desc.slice(0,100), 60, 540, W-120, 46, '400 26px "PingFang SC","Microsoft YaHei",sans-serif', '#3a423d');
+
+    var by = Math.max(y+30, 700);
+    T.dims.forEach(function(d,i){
+      g.fillStyle='#3a423d'; g.font='400 26px "PingFang SC","Microsoft YaHei",sans-serif';
+      g.fillText(d.n, 60, by);
+      g.fillStyle='#9aa29c'; g.textAlign='right';
+      g.fillText(r.pct[i]+'', W-60, by); g.textAlign='left';
+      g.fillStyle='#eceee9'; g.fillRect(60, by+16, W-120, 12);
+      g.fillStyle=T.accent; g.fillRect(60, by+16, (W-120)*r.pct[i]/100, 12);
+      by += 80;
+    });
+
+    g.fillStyle='#b3b9b3'; g.font='400 21px "PingFang SC","Microsoft YaHei",sans-serif';
+    g.fillText('仅供自我参考 · 不构成心理诊断', 60, H-54);
+    g.textAlign='right'; g.fillText(T.title, W-60, H-54); g.textAlign='left';
+
+    var ov=document.createElement('div'); ov.className='ov';
+    ov.innerHTML='<button class="ovclose" data-act="close">×</button><img src="'+c.toDataURL('image/png')+'" alt="结果图"><div class="ovtip">长按图片保存到相册</div>';
+    document.body.appendChild(ov);
+  }
+
+  /* ---------------- flow ---------------- */
+  function start(){ st={i:0,ans:[],done:false}; write(st); quiz(); }
+  function home(){ wipe(); st=null; cover(); }
+  function again(){ wipe(); start(); }
+  function boot(){
+    try {
+      var s = read();
+      if (s && s.done){ st = s; result(); return; }
+      if (s && s.ans && s.ans.length > 0 && s.i > 0){ st = s; resume(s); return; }
+    } catch (e) {
+      wipe(); st = null;
+    }
+    cover();
+  }
+
+  app.addEventListener('click', function(e){
+    var el = e.target.closest('[data-act]');
+    if (!el) return;
+    var a = el.getAttribute('data-act');
+    if (a==='start') start();
+    else if (a==='intro') intro();
+    else if (a==='resume') quiz();
+    else if (a==='home') home();
+    else if (a==='again') again();
+    else if (a==='card') card();
+    else if (a==='prev'){ if (st.i>0){ st.i--; write(st); quiz(); } }
+  });
+  document.addEventListener('click', function(e){
+    var c = e.target.closest('[data-act="close"]');
+    if (c) { var ov=c.closest('.ov'); if (ov) ov.remove(); }
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>
