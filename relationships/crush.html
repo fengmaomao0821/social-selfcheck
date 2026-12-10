@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c2557a">
+<title>他是不是真的喜欢你</title>
+<style>
+:root{
+  --accent:#c2557a;
+  --accent-soft:#f7edf1;
+  --ink:#1b201d;
+  --muted:#79827c;
+  --line:#e8ebe6;
+  --bg:#f5f6f2;
+  --card:#fff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;padding:22px 22px 46px;display:flex;flex-direction:column}
+.screen{animation:in .34s cubic-bezier(.2,.7,.3,1) both;display:flex;flex-direction:column;min-height:calc(100vh - 68px)}
+@keyframes in{from{transform:translateY(10px)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion: reduce){.screen{animation:none}}
+
+/* ---------- cover ---------- */
+.topbar{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);letter-spacing:.08em}
+.brand{display:flex;align-items:center;gap:7px}
+.dotmark{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.art{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:44px 0 30px;align-items:center;justify-items:center}
+.art i{display:block;width:10px;height:10px;border-radius:50%;background:#d9ded6}
+.art i.b{background:var(--accent);width:16px;height:16px}
+.art i.m{background:var(--accent);opacity:.28;width:12px;height:12px}
+h1{font-size:32px;line-height:1.32;letter-spacing:-.5px;margin:0 0 14px;font-weight:700}
+.sub{font-size:15px;color:var(--muted);margin:0 0 34px;line-height:1.8}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:38px}
+.chip{font-size:12px;color:var(--accent);background:var(--accent-soft);padding:6px 12px;border-radius:999px;letter-spacing:.02em}
+.btn{
+  display:block;width:100%;border:0;border-radius:14px;padding:17px;
+  font-size:16px;font-weight:600;letter-spacing:.03em;cursor:pointer;
+  background:var(--accent);color:#fff;font-family:inherit;
+  transition:transform .12s ease,opacity .12s;
+}
+.btn:active{transform:scale(.985);opacity:.92}
+.btn.ghost{background:transparent;color:var(--muted);font-weight:400;font-size:14px;padding:14px}
+.btn.line{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btnrow{display:flex;gap:10px}
+.btnrow .btn{flex:1}
+.foot{margin-top:auto;padding-top:34px;font-size:11px;color:#a7aea8;line-height:1.7}
+
+/* ---------- intro ---------- */
+.kicker{font-size:11px;letter-spacing:.18em;color:var(--accent);margin:26px 0 12px}
+h2{font-size:24px;margin:0 0 16px;line-height:1.4;letter-spacing:-.3px}
+.lead{font-size:15.5px;line-height:1.95;margin:0 0 18px}
+.lead strong{color:var(--accent);font-weight:600}
+.dimcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.dimcard .dn{font-size:14px;font-weight:600;margin-bottom:4px}
+.dimcard .dd{font-size:13px;color:var(--muted);line-height:1.7}
+.rule{height:1px;background:var(--line);margin:26px 0}
+.hint{font-size:13px;color:var(--muted);line-height:1.9;margin:0 0 10px;padding-left:14px;position:relative}
+.hint:before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+
+/* ---------- qiuz ---------- */
+.qhead{display:flex;align-items:center;gap:14px;margin-bottom:36px;padding-top:8px}
+.pbar{flex:1;height:3px;background:#e2e6e0;border-radius:2px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--accent);border-radius:2px;transition:width .35s ease}
+.qno{font-size:12px;color:var(--muted);letter-spacing:.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qtext{font-size:20px;line-height:1.62;font-weight:600;letter-spacing:-.2px;margin:0 0 30px;min-height:60px}
+.opts{list-style:none;margin:0 0 auto;padding:0}
+.opts li{margin-bottom:10px}
+.opt{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:13px;
+  padding:16px 17px;font-size:15px;line-height:1.5;color:var(--ink);
+  font-family:inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .1s;
+}
+.opt:active{transform:scale(.99)}
+.opt.on{border-color:var(--accent);background:var(--accent-soft)}
+.opt .idx{
+  flex:0 0 22px;height:22px;border-radius:50%;border:1px solid #cfd6cf;
+  display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);
+}
+.opt.on .idx{background:var(--accent);border-color:var(--accent);color:#fff}
+.qfoot{margin-top:26px;display:flex;justify-content:space-between;align-items:center}
+.linkbtn{background:none;border:0;color:var(--muted);font-size:13px;font-family:inherit;cursor:pointer;padding:10px 0}
+.linkbtn[disabled]{opacity:.3}
+
+/* ---------- result ---------- */
+.rtop{text-align:center;margin:14px 0 30px}
+.rkicker{font-size:11px;letter-spacing:.2em;color:var(--muted);margin-bottom:16px}
+.rtitle{font-size:15px;color:var(--muted);margin-bottom:12px}
+.rname{font-size:44px;line-height:1.24;font-weight:700;color:var(--accent);letter-spacing:-1px;margin:0 0 12px}
+.rtag{display:inline-block;font-size:13px;color:var(--accent);background:var(--accent-soft);padding:6px 14px;border-radius:999px}
+.rdesc{font-size:15px;line-height:1.95;margin:24px 0 0;text-align:left}
+.sec{margin-top:34px}
+.sech{font-size:11px;letter-spacing:.18em;color:var(--accent);margin-bottom:14px}
+.bar-row{margin-bottom:16px}
+.bar-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}
+.bar-label b{font-weight:500}
+.bar-label span{color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:7px;background:#e9ece6;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px;width:0;transition:width .9s cubic-bezier(.2,.7,.3,1)}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:14px;line-height:1.9}
+.note b{color:var(--accent);font-weight:600}
+.tips{list-style:none;padding:0;margin:0;counter-reset:t}
+.tips li{
+  counter-increment:t;position:relative;padding-left:38px;margin-bottom:16px;
+  font-size:14.5px;line-height:1.85;
+}
+.tips li:before{
+  content:counter(t,decimal-leading-zero);position:absolute;left:0;top:2px;
+  font-size:11px;color:var(--accent);font-weight:600;letter-spacing:.05em;
+  border:1px solid var(--accent);border-radius:50%;width:24px;height:24px;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ---------- overlay ---------- */
+.ov{position:fixed;inset:0;background:rgba(20,24,21,.9);display:flex;align-items:center;justify-content:center;padding:16px;z-index:99;overflow:auto}
+.ov img{max-width:100%;max-height:82vh;border-radius:12px;display:block}
+.ovtip{position:fixed;bottom:22px;left:0;right:0;text-align:center;color:#fff;font-size:13px;opacity:.85}
+.ovclose{position:fixed;top:16px;right:18px;color:#fff;font-size:26px;background:none;border:0;cursor:pointer;line-height:1;font-family:inherit}
+</style>
+</head>
+<body>
+<div id="app" class="wrap"></div>
+<script>var TEST = {"id":"crush","file":"crush.html","kicker":"关系自测 · 测他","title":"他是不是真的喜欢你","sub":"不看他说了什么，只看他做了什么。<br>28 道题，判断他在不在这段关系里。","accent":"#c2557a","accent2":"#f7edf1","mode":"level","intro":{"lead":"这个测试测的不是你，<strong>是他</strong>。","body":"喜欢这件事很难直接问出口，但行为不会撒谎：谁先开口、时间怎么排、情绪给不给看、计划里有没有你。这四件事几乎覆盖了关系里所有的真话。你只需要按最近三个月的真实情况，回答\"他做过什么\"。","dims":[{"n":"主动投入","d":"谁在发起这段关系：是他先开口、先动手，还是每次都是你在推。"},{"n":"时间优先","d":"他把你排进了日程，还是只在有空的时候想起你。"},{"n":"情绪透明","d":"他愿不愿意让你看到真实的情绪，包括不好的那部分。"},{"n":"未来感","d":"他的计划里有没有\"我们\"，还是始终是单人份。"}],"howto":["按最近三个月的情况答，不要按刚认识时的高光时刻答。","不确定的题，选最常发生的那一种，不要选\"希望他这样\"。","前 20 题按程度选，后 8 题选最像的那一种情况。"],"note":"本测试用于自我参考，不构成心理诊断。结果反映的是你观察到的行为模式，不是他的全部。"},"dims":[{"n":"主动投入"},{"n":"时间优先"},{"n":"情绪透明"},{"n":"未来感"}],"scale":[["他会主动发起聊天，不是每次都等你先开口。",0],["你发的消息，他一般当天就回，很少拖到第二天。",0],["见面这件事，多数是他先提的。",0],["你随口说过的小事（口味、怕冷、加班），他记得。",0],["你说需要帮忙时，他会想具体办法，而不只是回一句\"加油\"。",0],["他忙起来会提前说一声，而不是直接消失。",1],["他为见你调整过自己的安排。",1],["你们在一起时，他很少一直刷手机。",1],["他愿意陪你做一些\"没效率\"的事，比如绕远路走回去。",1],["周末或假期，他会把你排进计划，而不是临时想起你。",1],["他会跟你说自己的烦心事，不只是聊轻松的。",2],["你不高兴的时候，他能看出来，并且会问。",2],["他会直接说\"想你\"\"今天很开心\"这类话。",2],["他在你面前会露出不完美的一面（抱怨、孩子气、犯傻）。",2],["他愿意解释自己的情绪，不用你猜。",2],["他谈到之后的安排时，会用\"我们\"。",3],["他提过想和你一起去做的事，并且真的定过时间。",3],["他愿意让你认识他的朋友或家人。",3],["他会关心你的长期打算（工作、城市、要不要留在这儿）。",3],["说到明年的事，他的说法里包含你。",3]],"scen":[{"q":"你们约好周六见面，他前一天晚上说\"临时有事\"。","o":[{"t":"马上给出替代时间，并定好下一次","p":[[1,3],[3,2]]},{"t":"解释了原因，但没提下次","p":[[2,2]]},{"t":"只说了句\"抱歉啊\"","p":[]},{"t":"到周一才联系你","p":[]}]},{"q":"你发了一条情绪明显低落的朋友圈。","o":[{"t":"私聊问你怎么了，还打了电话","p":[[2,3],[0,2]]},{"t":"点了赞，没说话","p":[]},{"t":"在评论里开了句玩笑","p":[[2,1]]},{"t":"没在网上回，见面时提起了","p":[[2,2],[1,1]]}]},{"q":"他最近连续加班。","o":[{"t":"提前告诉你这周会很忙，哪天能见面也说清了","p":[[1,3]]},{"t":"忙完才解释，但解释了","p":[[1,2]]},{"t":"消息变少，问起来说\"太累了\"","p":[[1,1]]},{"t":"直接几天没有消息","p":[]}]},{"q":"你提到想换工作。","o":[{"t":"问细节，帮你分析利弊","p":[[3,3],[0,2]]},{"t":"说\"挺好的，支持你\"","p":[[3,1]]},{"t":"问你换城市的话他怎么办","p":[[3,2]]},{"t":"把话题转开了","p":[]}]},{"q":"你们吵完架之后。","o":[{"t":"他先开口，说清自己哪里做得不对","p":[[2,3],[0,2]]},{"t":"冷战，等你先低头","p":[]},{"t":"装没事，第二天照常聊天","p":[[2,1]]},{"t":"道歉了，但没说清问题在哪","p":[[2,1],[0,1]]}]},{"q":"他朋友聚会。","o":[{"t":"主动问你要不要一起去","p":[[3,3]]},{"t":"你提了才带你去","p":[[3,1]]},{"t":"从没提过让你见他朋友","p":[]},{"t":"带你去了，但介绍得很含糊","p":[[3,1]]}]},{"q":"你说\"我最近有点累\"。","o":[{"t":"追问怎么了，并且真的帮上忙","p":[[0,3],[2,1]]},{"t":"让你早点休息","p":[]},{"t":"说\"我也很累\"","p":[[2,1]]},{"t":"当时没多说，过两天又问你好点没","p":[[0,2],[2,1]]}]},{"q":"你问他\"我们算什么\"。","o":[{"t":"认真回答，并给了明确的方向","p":[[3,3],[2,2]]},{"t":"打哈哈过去了","p":[]},{"t":"说\"顺其自然吧\"","p":[[3,1]]},{"t":"反问你想要什么","p":[[2,1]]}]}],"levels":[{"min":0,"max":39,"name":"不在场的人","tag":"他还没真正走进这段关系","desc":"从你描述的这些行为看，他更像个偶尔出现的旁观者：会回应，但很少主动；会见面，但计划里没有你。这不是\"他不懂表达\"，而是他还没有把自己放进这段关系里。你要小心的不是他不够热情，而是你在这段关系里持续做着单方面的投资。","tips":["先停掉\"由你发起\"的那一半：不主动约、不主动找话题，观察两周他会不会补位。这个动作比任何质问都更能看清真相。","把注意力从\"他到底喜不喜欢我\"换成\"我在这段关系里得到了什么\"。列三条你实际得到的，再列三条你付出的。","给自己设一个期限（比如一个月）。到期还是这个样子，就不必再等一个不会来的答案。"]},{"min":40,"max":59,"name":"半开半掩","tag":"有回应，但总差一步","desc":"他对你是有回应的，也不少主动，但关键的地方总差半步：时间给了一半，情绪给了一半，未来的话说了但没落地。这种关系最容易让人误判——因为\"有回应\"会让人觉得再努力一点就成了，而实际上他只愿意到这里。","tips":["不要再猜，直接问一次具体的：下次什么时候见面、这件事你打算怎么办。看他是给时间还是给说法。","把\"他说过的话\"和\"他做过的事\"分开记一周。落差越大，你越该往后退。","不要把关系的进度全部交给他的节奏。你可以提要求，也可以在被拖延时先退出一次。"]},{"min":60,"max":79,"name":"在场的人","tag":"他在认真，但还留着一手","desc":"多数维度上他是在的：会主动、会记得、会解释。但他留了一部分没给你——可能是他的圈子、他的过去，或者对未来的明确说法。这不一定是坏事，有些人需要更长时间才会把人真正放进来。你要判断的是：他是在慢慢打开，还是始终只开一条缝。","tips":["看趋势不看当下：三个月前和现在比，他给的是不是更多了。有在增加，就值得再等一段。","把你在意但一直没被回应的那件事，明确说一次。不提，他可能永远以为你不在意。","保留你自己的生活节奏。一个留着一手的人，最怕遇到一个全身心扑上来的人。"]},{"min":80,"max":100,"name":"把你放进来的人","tag":"他的计划里有\"我们\"","desc":"他不仅在喜欢你，还在为你做事：主动、给时间、愿意暴露情绪、把你写进计划。这种状态不需要你反复确认，因为它体现在具体的事情上。唯一要提醒的是：别把\"他很投入\"当成\"他不会变\"，关系依然需要双向维护。","tips":["把他的投入接住：他做的事，明确说出来你看见了。被看见的付出才会持续。","别让关系变成他单方面的安排。你也主动一次，提一个你想去的地方。","如果你自己反而在退缩，先分清是\"他太近\"还是\"你还没准备好\"。这两件事的解法完全不同。"]}],"dimNote":[{"h":"先开口、先动手的那个人是他。关系不是靠你一个人推着走的。","l":"多数时候是你在发起。一个人推动的关系，最后会变成任务。"},{"h":"他把你排进了日程，而不是塞进空档。这是排序问题，不是忙不忙的问题。","l":"你被安排在\"他有空的时候\"。不是时间不够，是你不在优先级里。"},{"h":"他愿意让你看到真实情绪，包括不好的那部分。愿意暴露脆弱，才是真的靠近。","l":"他给你的多是\"好消息版本\"。长期只有好消息的关系，是没有入口的。"},{"h":"他的计划里有\"我们\"：时间、地点、人，都算上了你。","l":"他的计划一直是单人份。你不确定自己在他的哪一格里。"}]};</script>
+<script>
+(function(){
+  var T = TEST;
+  var KEY = 'dt_' + T.id + '_v1';
+  var app = document.getElementById('app');
+  var st = null;
+  var LIKERT = T.scaleLabels || ['完全不符合','不太符合','说不清','比较符合','完全符合'];
+  var KICK = (T.kicker || '关系自测 · 测他').split(' · ');
+  var BRAND = KICK[0] || '关系自测';
+  var TAG = KICK[1] || '';
+
+  function read(){ try{ var s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; }catch(e){ return null; } }
+  function write(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
+  function wipe(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+
+  function total(){ return T.scale.length + T.scen.length; }
+
+  function render(html){ app.innerHTML = '<div class="screen">' + html + '</div>'; }
+
+  /* ---------------- cover ---------------- */
+  function cover(){
+    var dots = '';
+    for (var i=0;i<18;i++){
+      var cls = (i===8) ? 'b' : (i%5===0||i===12 ? 'm' : '');
+      dots += '<i class="'+cls+'"></i>';
+    }
+    render(
+      '<div class="topbar"><div class="brand"><span class="dotmark"></span><span>'+BRAND+'</span></div><span>'+TAG+'</span></div>'+
+      '<div class="art">'+dots+'</div>'+
+      '<h1>'+T.title+'</h1>'+
+      '<p class="sub">'+T.sub+'</p>'+
+      '<div class="meta">'+
+        '<span class="chip">'+total()+' 题</span>'+
+        '<span class="chip">约 5 分钟</span>'+
+        '<span class="chip">测的是他</span>'+
+      '</div>'+
+      '<button class="btn" data-act="start">开始测试</button>'+
+      '<button class="btn ghost" data-act="intro">先看看这个测试测什么</button>'+
+      '<div class="foot">本测试用于自我参考，不构成心理诊断或专业评估。<br>结果基于你对他行为的观察，请按最近三个月的真实情况作答。</div>'
+    );
+  }
+
+  /* ---------------- intro ---------------- */
+  function intro(){
+    var dims = T.intro.dims.map(function(d){
+      return '<div class="dimcard"><div class="dn">'+d.n+'</div><div class="dd">'+d.d+'</div></div>';
+    }).join('');
+    var how = (T.intro.howto||[]).map(function(x){ return '<p class="hint">'+x+'</p>'; }).join('');
+    render(
+      '<div class="topbar"><div class="brand"><span class="dotmark"></span><span>'+BRAND+'</span></div><span>'+TAG+'</span></div>'+
+      '<div class="kicker">测 试 说 明</div>'+
+      '<h2>这个测试，测的是什么</h2>'+
+      '<p class="lead">'+T.intro.lead+'</p>'+
+      '<p class="lead">'+T.intro.body+'</p>'+
+      '<div class="rule"></div>'+
+      '<div class="kicker">四 个 维 度</div>'+
+      dims+
+      '<div class="rule"></div>'+
+      '<div class="kicker">怎 么 答</div>'+
+      how+
+      '<button class="btn" data-act="start" style="margin-top:24px">开始答题</button>'+
+      '<button class="btn ghost" data-act="home">返回首页</button>'+
+      '<div class="foot">'+T.intro.note+'</div>'
+    );
+  }
+
+  /* ---------------- resume ---------------- */
+  function resume(s){
+    render(
+      '<div class="topbar"><div class="brand"><span class="dotmark"></span><span>'+BRAND+'</span></div><span>'+TAG+'</span></div>'+
+      '<div class="kicker">继 续 上 次</div>'+
+      '<h2>你上次答到第 '+(s.i+1)+' 题</h2>'+
+      '<p class="lead">可以接着上次的地方继续，也可以回首页重新开始。</p>'+
+      '<button class="btn" data-act="resume" style="margin-top:20px">继续答题</button>'+
+      '<button class="btn line" data-act="home" style="margin-top:10px">回首页（重新开始）</button>'+
+      '<div class="foot">'+T.intro.note+'</div>'
+    );
+  }
+
+  /* ---------------- quiz ---------------- */
+  function quiz(){
+    var q = cur();
+    var n = st.i + 1;
+    var pct = Math.round(st.i / total() * 100);
+    var body = q.o ? scenOptions(q) : scaleOptions(q);
+    render(
+      '<div class="qhead"><div class="pbar"><i style="width:'+pct+'%"></i></div><div class="qno">'+n+' / '+total()+'</div></div>'+
+      '<p class="qtext">'+q.q+'</p>'+
+      '<ul class="opts">'+body+'</ul>'+
+      '<div class="qfoot">'+
+        '<button class="linkbtn" data-act="prev" '+(st.i===0?'disabled':'')+'>← 上一题</button>'+
+        '<button class="linkbtn" data-act="home">回首页</button>'+
+      '</div>'
+    );
+    Array.prototype.forEach.call(app.querySelectorAll('.opt'), function(b){
+      b.addEventListener('click', function(){
+        var idx = +b.getAttribute('data-opt');
+        st.ans[st.i] = idx;
+        write(st);
+        if (st.i < total()-1){ st.i++; write(st); }
+        else { st.done = true; write(st); }
+        setTimeout(function(){
+          if (st.done) result(); else quiz();
+        }, 130);
+      });
+    });
+  }
+  function scaleOptions(q){
+    var cur = st.ans[st.i];
+    return LIKERT.map(function(t,i){
+      return '<li><button class="opt '+(cur===i?'on':'')+'" data-opt="'+i+'"><span class="idx">'+String.fromCharCode(65+i)+'</span><span>'+t+'</span></button></li>';
+    }).join('');
+  }
+  function scenOptions(q){
+    var cur = st.ans[st.i];
+    return q.o.map(function(op,i){
+      return '<li><button class="opt '+(cur===i?'on':'')+'" data-opt="'+i+'"><span class="idx">'+String.fromCharCode(65+i)+'</span><span>'+op.t+'</span></button></li>';
+    }).join('');
+  }
+  function cur(){
+    if (st.i < T.scale.length){
+      var it = T.scale[st.i];
+      return { q: it[0], d: it[1], idx: st.i };
+    }
+    return T.scen[st.i - T.scale.length];
+  }
+
+  /* ---------------- scoring ---------------- */
+  function compute(){
+    var n = T.dims.length;
+    var got = [], max = [];
+    for (var i=0;i<n;i++){ got.push(0); max.push(0); }
+    for (var j=0;j<T.scale.length;j++){
+      var d = T.scale[j][1];
+      max[d] += 4;
+      got[d] += (st.ans[j] || 0);
+    }
+    for (var k=0;k<T.scen.length;k++){
+      var item = T.scen[k];
+      var pick = st.ans[T.scale.length + k];
+      if (typeof pick !== 'number' || pick < 0 || pick >= item.o.length) pick = 0;
+      for (var d2=0; d2<n; d2++){
+        var best = 0;
+        for (var o=0;o<item.o.length;o++){
+          var v = valOf(item.o[o].p, d2);
+          if (v > best) best = v;
+        }
+        max[d2] += best;
+        got[d2] += valOf(item.o[pick].p, d2);
+      }
+    }
+    var pct = [];
+    for (var m=0;m<n;m++){ pct.push(max[m] ? Math.round(got[m]/max[m]*100) : 0); }
+    var sum = 0;
+    for (var z=0;z<n;z++) sum += pct[z];
+    return { pct: pct, overall: Math.round(sum/n) };
+  }
+  function valOf(pairs, d){
+    for (var i=0;i<pairs.length;i++){ if (pairs[i][0] === d) return pairs[i][1]; }
+    return 0;
+  }
+
+  /* ---------------- type picking ---------------- */
+  function pickType(r){
+    var n = r.pct.length, top = 0, i;
+    for (i=1;i<n;i++){ if (r.pct[i] > r.pct[top]) top = i; }
+    if (T.rule === 'attachment'){
+      var close = r.pct[0], anx = r.pct[1], avoid = Math.max(r.pct[2], r.pct[3]);
+      if (anx >= 55 && avoid >= 50) return 3;
+      if (anx >= 55) return 1;
+      if (avoid >= 50 || close < 40) return 2;
+      return 0;
+    }
+    return top;
+  }
+  function intensityOf(r){
+    var m = 0;
+    for (var i=0;i<r.pct.length;i++){ if (r.pct[i] > m) m = r.pct[i]; }
+    return m >= 72 ? '表现很明显' : (m >= 56 ? '表现比较明显' : '有一点，但不严重');
+  }
+
+  /* ---------------- result ---------------- */
+  function result(){
+    var r = compute();
+    var top = pickType(r), bot = 0;
+    for (var i=1;i<r.pct.length;i++){
+      if (r.pct[i] < r.pct[bot]) bot = i;
+    }
+    var name, tag, desc, tips, strength;
+
+    if (T.mode === 'type'){
+      var t = T.types[top];
+      name = t.name; tag = t.tag; desc = t.desc; tips = t.tips;
+      strength = intensityOf(r);
+    } else {
+      var lv = T.levels[0];
+      for (var q=0;q<T.levels.length;q++){
+        if (r.overall >= T.levels[q].min && r.overall <= T.levels[q].max){ lv = T.levels[q]; break; }
+      }
+      name = lv.name; tag = lv.tag; desc = lv.desc; tips = lv.tips;
+      strength = null;
+    }
+
+    var bars = T.dims.map(function(d, i){
+      return '<div class="bar-row"><div class="bar-label"><b>'+d.n+'</b><span>'+r.pct[i]+'</span></div><div class="bar"><i data-w="'+r.pct[i]+'"></i></div></div>';
+    }).join('');
+
+    var mainNote = T.mode === 'type'
+      ? T.dimNote[top].h
+      : '';
+    var tipHtml = tips.map(function(x){ return '<li>'+x+'</li>'; }).join('');
+
+    render(
+      '<div class="topbar"><div class="brand"><span class="dotmark"></span><span>'+BRAND+'</span></div><span>'+TAG+'</span></div>'+
+      '<div class="rtop"><div class="rkicker">测 试 结 果</div><div class="rtitle">'+T.title+'</div>'+
+        '<div class="rname">'+name+'</div><span class="rtag">'+tag+'</span></div>'+
+      '<p class="rdesc">'+desc+'</p>'+
+      (mainNote ? '<div class="sec"><div class="sech">他 的 主 要 特 征</div><div class="note">'+mainNote+'</div></div>' : '')+
+      '<div class="sec"><div class="sech">四 维 得 分'+(strength?' · '+strength:'')+'</div>'+bars+'</div>'+
+      '<div class="sec"><div class="sech">另 外 需 要 注 意</div><div class="note">'+T.dimNote[bot].l+'</div></div>'+
+      '<div class="sec"><div class="sech">接 下 来 可 以 这 样 做</div><ul class="tips">'+tipHtml+'</ul></div>'+
+      '<div class="btnrow" style="margin-top:38px"><button class="btn line" data-act="card">保存结果图</button><button class="btn" data-act="again">再测一次 ↻</button></div>'+
+      '<button class="btn ghost" data-act="home">回到首页</button>'+
+      '<div class="foot">'+T.intro.note+'</div>'
+    );
+
+    setTimeout(function(){
+      Array.prototype.forEach.call(app.querySelectorAll('.bar i'), function(el){
+        el.style.width = el.getAttribute('data-w') + '%';
+      });
+    }, 60);
+
+    window.__R = r;
+  }
+
+  /* ---------------- share card ---------------- */
+  function card(){
+    var r = window.__R; if (!r) return;
+    var top = pickType(r);
+    var name, tag, desc;
+    if (T.mode === 'type'){
+      var t = T.types[top]; name=t.name; tag=t.tag; desc=t.desc;
+    } else {
+      var lv = T.levels[0];
+      for (var q=0;q<T.levels.length;q++){ if (r.overall>=T.levels[q].min && r.overall<=T.levels[q].max){ lv=T.levels[q]; break; } }
+      name=lv.name; tag=lv.tag; desc=lv.desc;
+    }
+
+    var W=750, H=1260, c=document.createElement('canvas');
+    c.width=W; c.height=H;
+    var g=c.getContext('2d');
+    g.fillStyle='#ffffff'; g.fillRect(0,0,W,H);
+    g.fillStyle=T.accent; g.fillRect(0,0,W,12);
+
+    function wrap(text, x, y, maxW, lh, font, color){
+      g.font=font; g.fillStyle=color;
+      var line='', lines=[];
+      for (var i=0;i<text.length;i++){
+        var test=line+text[i];
+        if (g.measureText(test).width>maxW){ lines.push(line); line=text[i]; }
+        else line=test;
+      }
+      lines.push(line);
+      lines.forEach(function(l,i){ g.fillText(l, x, y+i*lh); });
+      return y + lines.length*lh;
+    }
+
+    g.fillStyle=T.accent; g.font='500 26px "PingFang SC","Microsoft YaHei",sans-serif';
+    g.fillText('关 系 自 测', 60, 84);
+
+    var y = wrap(T.title, 60, 152, W-120, 56, '600 42px "PingFang SC","Microsoft YaHei",sans-serif', '#79827c');
+
+    y = Math.max(y, 300);
+    var nm = '700 84px "PingFang SC","Microsoft YaHei",sans-serif';
+    g.font=nm;
+    if (g.measureText(name).width > W-120){
+      nm = '700 62px "PingFang SC","Microsoft YaHei",sans-serif'; g.font=nm;
+    }
+    g.fillStyle=T.accent; g.fillText(name, 60, 360);
+
+    g.fillStyle='rgba(0,0,0,.06)'; g.fillRect(60, 420, W-120, 56);
+    g.fillStyle=T.accent; g.font='400 26px "PingFang SC","Microsoft YaHei",sans-serif';
+    g.fillText(tag, 82, 456);
+
+    y = wrap(desc.slice(0,100), 60, 540, W-120, 46, '400 26px "PingFang SC","Microsoft YaHei",sans-serif', '#3a423d');
+
+    var by = Math.max(y+30, 700);
+    T.dims.forEach(function(d,i){
+      g.fillStyle='#3a423d'; g.font='400 26px "PingFang SC","Microsoft YaHei",sans-serif';
+      g.fillText(d.n, 60, by);
+      g.fillStyle='#9aa29c'; g.textAlign='right';
+      g.fillText(r.pct[i]+'', W-60, by); g.textAlign='left';
+      g.fillStyle='#eceee9'; g.fillRect(60, by+16, W-120, 12);
+      g.fillStyle=T.accent; g.fillRect(60, by+16, (W-120)*r.pct[i]/100, 12);
+      by += 80;
+    });
+
+    g.fillStyle='#b3b9b3'; g.font='400 21px "PingFang SC","Microsoft YaHei",sans-serif';
+    g.fillText('仅供自我参考 · 不构成心理诊断', 60, H-54);
+    g.textAlign='right'; g.fillText(T.title, W-60, H-54); g.textAlign='left';
+
+    var ov=document.createElement('div'); ov.className='ov';
+    ov.innerHTML='<button class="ovclose" data-act="close">×</button><img src="'+c.toDataURL('image/png')+'" alt="结果图"><div class="ovtip">长按图片保存到相册</div>';
+    document.body.appendChild(ov);
+  }
+
+  /* ---------------- flow ---------------- */
+  function start(){ st={i:0,ans:[],done:false}; write(st); quiz(); }
+  function home(){ wipe(); st=null; cover(); }
+  function again(){ wipe(); start(); }
+  function boot(){
+    try {
+      var s = read();
+      if (s && s.done){ st = s; result(); return; }
+      if (s && s.ans && s.ans.length > 0 && s.i > 0){ st = s; resume(s); return; }
+    } catch (e) {
+      wipe(); st = null;
+    }
+    cover();
+  }
+
+  app.addEventListener('click', function(e){
+    var el = e.target.closest('[data-act]');
+    if (!el) return;
+    var a = el.getAttribute('data-act');
+    if (a==='start') start();
+    else if (a==='intro') intro();
+    else if (a==='resume') quiz();
+    else if (a==='home') home();
+    else if (a==='again') again();
+    else if (a==='card') card();
+    else if (a==='prev'){ if (st.i>0){ st.i--; write(st); quiz(); } }
+  });
+  document.addEventListener('click', function(e){
+    var c = e.target.closest('[data-act="close"]');
+    if (c) { var ov=c.closest('.ov'); if (ov) ov.remove(); }
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>
