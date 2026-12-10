@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3f8a7c">
+<title>他是关心你，还是管着你</title>
+<style>
+:root{
+  --accent:#3f8a7c;
+  --accent-soft:#e9f2ef;
+  --ink:#1b201d;
+  --muted:#79827c;
+  --line:#e8ebe6;
+  --bg:#f5f6f2;
+  --card:#fff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;padding:22px 22px 46px;display:flex;flex-direction:column}
+.screen{animation:in .34s cubic-bezier(.2,.7,.3,1) both;display:flex;flex-direction:column;min-height:calc(100vh - 68px)}
+@keyframes in{from{transform:translateY(10px)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion: reduce){.screen{animation:none}}
+
+/* ---------- cover ---------- */
+.topbar{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);letter-spacing:.08em}
+.brand{display:flex;align-items:center;gap:7px}
+.dotmark{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.art{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:44px 0 30px;align-items:center;justify-items:center}
+.art i{display:block;width:10px;height:10px;border-radius:50%;background:#d9ded6}
+.art i.b{background:var(--accent);width:16px;height:16px}
+.art i.m{background:var(--accent);opacity:.28;width:12px;height:12px}
+h1{font-size:32px;line-height:1.32;letter-spacing:-.5px;margin:0 0 14px;font-weight:700}
+.sub{font-size:15px;color:var(--muted);margin:0 0 34px;line-height:1.8}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:38px}
+.chip{font-size:12px;color:var(--accent);background:var(--accent-soft);padding:6px 12px;border-radius:999px;letter-spacing:.02em}
+.btn{
+  display:block;width:100%;border:0;border-radius:14px;padding:17px;
+  font-size:16px;font-weight:600;letter-spacing:.03em;cursor:pointer;
+  background:var(--accent);color:#fff;font-family:inherit;
+  transition:transform .12s ease,opacity .12s;
+}
+.btn:active{transform:scale(.985);opacity:.92}
+.btn.ghost{background:transparent;color:var(--muted);font-weight:400;font-size:14px;padding:14px}
+.btn.line{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btnrow{display:flex;gap:10px}
+.btnrow .btn{flex:1}
+.foot{margin-top:auto;padding-top:34px;font-size:11px;color:#a7aea8;line-height:1.7}
+
+/* ---------- intro ---------- */
+.kicker{font-size:11px;letter-spacing:.18em;color:var(--accent);margin:26px 0 12px}
+h2{font-size:24px;margin:0 0 16px;line-height:1.4;letter-spacing:-.3px}
+.lead{font-size:15.5px;line-height:1.95;margin:0 0 18px}
+.lead strong{color:var(--accent);font-weight:600}
+.dimcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.dimcard .dn{font-size:14px;font-weight:600;margin-bottom:4px}
+.dimcard .dd{font-size:13px;color:var(--muted);line-height:1.7}
+.rule{height:1px;background:var(--line);margin:26px 0}
+.hint{font-size:13px;color:var(--muted);line-height:1.9;margin:0 0 10px;padding-left:14px;position:relative}
+.hint:before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+
+/* ---------- qiuz ---------- */
+.qhead{display:flex;align-items:center;gap:14px;margin-bottom:36px;padding-top:8px}
+.pbar{flex:1;height:3px;background:#e2e6e0;border-radius:2px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--accent);border-radius:2px;transition:width .35s ease}
+.qno{font-size:12px;color:var(--muted);letter-spacing:.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qtext{font-size:20px;line-height:1.62;font-weight:600;letter-spacing:-.2px;margin:0 0 30px;min-height:60px}
+.opts{list-style:none;margin:0 0 auto;padding:0}
+.opts li{margin-bottom:10px}
+.opt{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:13px;
+  padding:16px 17px;font-size:15px;line-height:1.5;color:var(--ink);
+  font-family:inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .1s;
+}
+.opt:active{transform:scale(.99)}
+.opt.on{border-color:var(--accent);background:var(--accent-soft)}
+.opt .idx{
+  flex:0 0 22px;height:22px;border-radius:50%;border:1px solid #cfd6cf;
+  display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);
+}
+.opt.on .idx{background:var(--accent);border-color:var(--accent);color:#fff}
+.qfoot{margin-top:26px;display:flex;justify-content:space-between;align-items:center}
+.linkbtn{background:none;border:0;color:var(--muted);font-size:13px;font-family:inherit;cursor:pointer;padding:10px 0}
+.linkbtn[disabled]{opacity:.3}
+
+/* ---------- result ---------- */
+.rtop{text-align:center;margin:14px 0 30px}
+.rkicker{font-size:11px;letter-spacing:.2em;color:var(--muted);margin-bottom:16px}
+.rtitle{font-size:15px;color:var(--muted);margin-bottom:12px}
+.rname{font-size:44px;line-height:1.24;font-weight:700;color:var(--accent);letter-spacing:-1px;margin:0 0 12px}
+.rtag{display:inline-block;font-size:13px;color:var(--accent);background:var(--accent-soft);padding:6px 14px;border-radius:999px}
+.rdesc{font-size:15px;line-height:1.95;margin:24px 0 0;text-align:left}
+.sec{margin-top:34px}
+.sech{font-size:11px;letter-spacing:.18em;color:var(--accent);margin-bottom:14px}
+.bar-row{margin-bottom:16px}
+.bar-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}
+.bar-label b{font-weight:500}
+.bar-label span{color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:7px;background:#e9ece6;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px;width:0;transition:width .9s cubic-bezier(.2,.7,.3,1)}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:14px;line-height:1.9}
+.note b{color:var(--accent);font-weight:600}
+.tips{list-style:none;padding:0;margin:0;counter-reset:t}
+.tips li{
+  counter-increment:t;position:relative;padding-left:38px;margin-bottom:16px;
+  font-size:14.5px;line-height:1.85;
+}
+.tips li:before{
+  content:counter(t,decimal-leading-zero);position:absolute;left:0;top:2px;
+  font-size:11px;color:var(--accent);font-weight:600;letter-spacing:.05em;
+  border:1px solid var(--accent);border-radius:50%;width:24px;height:24px;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ---------- overlay ---------- */
+.ov{position:fixed;inset:0;background:rgba(20,24,21,.9);display:flex;align-items:center;justify-content:center;padding:16px;z-index:99;overflow:auto}
+.ov img{max-width:100%;max-height:82vh;border-radius:12px;display:block}
+.ovtip{position:fixed;bottom:22px;left:0;right:0;text-align:center;color:#fff;font-size:13px;opacity:.85}
+.ovclose{position:fixed;top:16px;right:18px;color:#fff;font-size:26px;background:none;border:0;cursor:pointer;line-height:1;font-family:inherit}
+</style>
+</head>
+<body>
+<div id="app" class="wrap"></div>
+<script>var TEST = {"id":"boundary","file":"boundary.html","kicker":"关系自测 · 测他","title":"他是关心你，还是管着你","sub":"同样是问你去哪、跟谁，<br>一种是担心，一种是控制。28 道题分清这两种。","accent":"#3f8a7c","accent2":"#e9f2ef","mode":"level","intro":{"lead":"控制和关心，<strong>开头几乎一模一样</strong>。","body":"都会问你在哪、吃没吃饭、几点回。区别在后来：关心会停在\"你注意安全\"，控制会继续往下走——要你报备、替你决定、切断你的关系、让你为他的情绪负责。这个测试把控制拆成四个可观察的方向，帮你分清哪些是爱，哪些是绳子。","dims":[{"n":"知情需求","d":"他需要知道你多少事：行程、聊天对象、手机内容。"},{"n":"决定权","d":"谁替你决定：工作、花钱、和谁来往。"},{"n":"社交边界","d":"他会不会动你的朋友、你的社交账号、你的公开表达。"},{"n":"情绪责任","d":"他的情绪是不是要你负责：他不高兴，是不是你的错。"}],"howto":["按他实际做过的事答，不要按他解释的动机答。","\"他是为我好\"不能作为加分项——好意的控制依然是控制。","如果你已经习惯性替他解释，试着只答行为本身。"],"note":"本测试用于识别关系中的边界状况，不构成法律或心理诊断。若你正处在被限制人身自由、被威胁的情境中，请优先联系可信任的人或报警。"},"dims":[{"n":"知情需求"},{"n":"决定权"},{"n":"社交边界"},{"n":"情绪责任"}],"scale":[["他会要求你报备每天的行程。",0],["他会追问你和谁在一起、聊了什么。",0],["他会看你手机，或要求你给他看。",0],["他要求随时都能联系到你。",0],["你没说的事被他知道后，他会不高兴。",0],["他会替你做一些本该你决定的事。",1],["他常否定你的选择（工作、朋友、买东西）。",1],["他希望你按他的方式来。",1],["他会干涉你怎么花钱。",1],["你的计划要先经过他同意。",1],["他不喜欢你跟某些朋友来往。",2],["他要求你删掉或拉黑某个人。",2],["他介意你和异性正常说话。",2],["他不喜欢你发社交动态。",2],["他在你家人朋友面前替你表态。",2],["他不高兴的时候，需要你去哄。",3],["他心情不好，你会先检讨是不是自己的问题。",3],["你表达不满，他会说你\"太敏感\"。",3],["你会为他的情绪道歉，即使不是你的错。",3],["你要随时照顾他的心情。",3]],"scen":[{"q":"你想周末和大学同学吃饭。","o":[{"t":"他说好，让你玩得开心","p":[]},{"t":"他问都有谁，要求你早点回","p":[[0,2]]},{"t":"他说\"你去吧\"，然后一晚上没理你","p":[[3,3]]},{"t":"他直接说\"不许去\"","p":[[2,3],[1,2]]}]},{"q":"你换了份工作，没提前跟他商量。","o":[{"t":"他问你怎么想的，尊重你的决定","p":[]},{"t":"他说你太冲动，让你再考虑","p":[[1,2]]},{"t":"他很生气，说你没把他当回事","p":[[0,2],[1,3]]},{"t":"他开始查你新公司的情况","p":[[0,3]]}]},{"q":"你手机响了，他在旁边。","o":[{"t":"他没动","p":[]},{"t":"他问是谁","p":[[0,1]]},{"t":"他顺手拿起来看","p":[[0,3]]},{"t":"他记住了那个名字，之后反复问","p":[[0,2],[3,1]]}]},{"q":"你和一个异性同事一起加班到很晚。","o":[{"t":"他问你要不要来接你","p":[]},{"t":"他问了细节，听完就过了","p":[[0,1]]},{"t":"他冷着脸，第二天还在提","p":[[2,2],[3,2]]},{"t":"他要求你以后不许和这个人单独相处","p":[[2,3]]}]},{"q":"他今天心情很差。","o":[{"t":"他说想自己待会儿","p":[]},{"t":"他跟你说发生了什么","p":[]},{"t":"他一句话不说，你问什么都是\"没事\"","p":[[3,2]]},{"t":"你要是不哄，他就会一直冷着","p":[[3,3]]}]},{"q":"你买了一件他觉得贵的东西。","o":[{"t":"他说\"你自己喜欢就好\"","p":[]},{"t":"他念了几句","p":[[1,1]]},{"t":"他要求以后大额支出先说","p":[[1,3]]},{"t":"他直接把钱管起来了","p":[[1,3]]}]},{"q":"你发了一条和朋友聚会的照片。","o":[{"t":"他点赞，还评论了","p":[]},{"t":"他问你为什么没叫他","p":[[0,2]]},{"t":"他说\"以后少发这些\"","p":[[2,2]]},{"t":"他要求你把某个人从照片里裁掉","p":[[2,3]]}]},{"q":"你说\"这件事让我很不舒服\"。","o":[{"t":"他问清楚，然后调整","p":[]},{"t":"他说\"你想多了\"","p":[[3,2]]},{"t":"他反过来讲你的问题","p":[[3,2],[1,1]]},{"t":"他道歉，但下次还是一样","p":[[3,1]]}]}],"levels":[{"min":0,"max":34,"name":"正常的关心","tag":"他在意你，但没有伸手进你的生活","desc":"他的关心基本停在\"你注意安全\"\"到家说一声\"这个层级，不会往下伸手。你有自己的朋友、自己的钱、自己的决定，他不会把这些当成需要审批的事。这种关系里，你可以放心地做自己。","tips":["别把\"他不查我\"理解成\"他不在意\"。安全的关系本来就不需要盯。","主动分享一点你的事。关心是双向的，你也给他确定感。","如果偶尔有小摩擦，直接说\"这件事我想自己决定\"，正常的人会退一步。"]},{"min":35,"max":54,"name":"偏紧","tag":"有一点控制，但还能商量","desc":"他已经开始有一些\"要报备\"\"要提前说\"的要求，但不至于干涉你的决定。这个阶段最关键——控制通常是从很小的、听起来很合理的要求开始的：先是要你报备，再是要你少跟某个人来往，最后是你做什么都要先过他。现在退一步，比以后退十步容易得多。","tips":["把\"知情\"和\"批准\"分开说：可以告诉你去哪，但不需要他同意。","第一次出现\"不许\"的时候就要回应，别等它变成习惯。","观察他被拒绝时的反应。能接受\"这件事我自己定\"，就还在正常范围。"]},{"min":55,"max":74,"name":"已经越界","tag":"他伸手进了你的生活","desc":"他的控制已经从\"关心\"变成了\"管理\"：查手机、否定你的选择、干涉你的社交、让你为他的情绪负责。这个阶段你通常会开始自我审查——发朋友圈前先想他会怎么想，见朋友前先找理由。当一个人让你开始缩小自己，这已经不是爱的方式问题。","tips":["先恢复一件小事的主权：比如一个不报备的周末下午。从小处开始，比一次性对抗更可行。","把他的行为和你的感受分开记录一周：他做了什么、你因此不敢做什么。写下来你会更清楚。","找一个人说。控制最有效的手段就是让你孤立，说出去就破了一半。"]},{"min":75,"max":100,"name":"高度控制","tag":"你正在为他的情绪活着","desc":"手机、社交、钱、决定权、情绪，四个方向几乎都被他握在手里。你可能已经习惯了先想\"他会怎么反应\"，再决定自己做什么。这不是你太软弱，长期的控制会让人慢慢失去判断力。请把这件事当真：这不是性格问题，是安全问题。","tips":["优先保证安全：证件、钱、重要联系人，留一份在自己能拿到的地方。","不要在没有准备的情况下正面摊牌。先联系可信任的家人朋友，或拨打 12338 妇女维权热线 / 110。","如果对方有威胁、跟踪、限制人身自由的行为，保留证据（聊天记录、录音、就医记录），并尽快寻求专业帮助。"]}],"dimNote":[{"h":"他需要掌握你的行程和社交细节。掌握得越多，他越安心——这是控制的地基。","l":"他不太追问你的行程。信任不是不管，是不需要用知道一切来换安心。"},{"h":"他在替你做决定，而且认为这是为你好。你的选择权正在被一点点收走。","l":"你的决定基本由自己做。这是关系里最基本的一条线。"},{"h":"他在动你的关系：朋友、账号、公开表达。切断外部联系是控制最关键的一步。","l":"你的朋友和社交没有被干涉。你有自己的世界，这很重要。"},{"h":"他的情绪成了你的责任。你不高兴是敏感，他不高兴是你的错。","l":"他不要求你为他的情绪负责。成年人的情绪，本来该自己消化一部分。"}]};</script>
+<script>
+(function(){
+  var T = TEST;
+  var KEY = 'dt_' + T.id + '_v1';
+  var app = document.getElementById('app');
+  var st = null;
+  var LIKERT = T.scaleLabels || ['完全不符合','不太符合','说不清','比较符合','完全符合'];
+  var KICK = (T.kicker || '关系自测 · 测他').split(' · ');
+  var BRAND = KICK[0] || '关系自测';
+  var TAG = KICK[1] || '';
+
+  function read(){ try{ var s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; }catch(e){ return null; } }
+  function write(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
+  function wipe(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+
+  function total(){ return T.scale.length + T.scen.length; }
+
+  function render(html){ app.innerHTML = '<div class="screen">' + html + '</div>'; }
+
+  /* ---------------- cover ---------------- */
+  function cover(){
+    var dots = '';
+    for (var i=0;i<18;i++){
+      var cls = (i===8) ? 'b' : (i%5===0||i===12 ? 'm' : '');
+      dots += '<i class="'+cls+'"></i>';
+    }
+    render(
+      '<div class="topbar"><div class="brand"><span class="dotmark"></span><span>'+BRAND+'</span></div><span>'+TAG+'</span></div>'+
+      '<div class="art">'+dots+'</div>'+
+      '<h1>'+T.title+'</h1>'+
+      '<p class="sub">'+T.sub+'</p>'+
+      '<div class="meta">'+
+        '<span class="chip">'+total()+' 题</span>'+
+        '<span class="chip">约 5 分钟</span>'+
+        '<span class="chip">测的是他</span>'+
+      '</div>'+
+      '<button class="btn" data-act="start">开始测试</button>'+
+      '<button class="btn ghost" data-act="intro">先看看这个测试测什么</button>'+
+      '<div class="foot">本测试用于自我参考，不构成心理诊断或专业评估。<br>结果基于你对他行为的观察，请按最近三个月的真实情况作答。</div>'
+    );
+  }
+
+  /* ---------------- intro ---------------- */
+  function intro(){
+    var dims = T.intro.dims.map(function(d){
+      return '<div class="dimcard"><div class="dn">'+d.n+'</div><div class="dd">'+d.d+'</div></div>';
+    }).join('');
+    var how = (T.intro.howto||[]).map(function(x){ return '<p class="hint">'+x+'</p>'; }).join('');
+    render(
+      '<div class="topbar"><div class="brand"><span class="dotmark"></span><span>'+BRAND+'</span></div><span>'+TAG+'</span></div>'+
+      '<div class="kicker">测 试 说 明</div>'+
+      '<h2>这个测试，测的是什么</h2>'+
+      '<p class="lead">'+T.intro.lead+'</p>'+
+      '<p class="lead">'+T.intro.body+'</p>'+
+      '<div class="rule"></div>'+
+      '<div class="kicker">四 个 维 度</div>'+
+      dims+
+      '<div class="rule"></div>'+
+      '<div class="kicker">怎 么 答</div>'+
+      how+
+      '<button class="btn" data-act="start" style="margin-top:24px">开始答题</button>'+
+      '<button class="btn ghost" data-act="home">返回首页</button>'+
+      '<div class="foot">'+T.intro.note+'</div>'
+    );
+  }
+
+  /* ---------------- resume ---------------- */
+  function resume(s){
+    render(
+      '<div class="topbar"><div class="brand"><span class="dotmark"></span><span>'+BRAND+'</span></div><span>'+TAG+'</span></div>'+
+      '<div class="kicker">继 续 上 次</div>'+
+      '<h2>你上次答到第 '+(s.i+1)+' 题</h2>'+
+      '<p class="lead">可以接着上次的地方继续，也可以回首页重新开始。</p>'+
+      '<button class="btn" data-act="resume" style="margin-top:20px">继续答题</button>'+
+      '<button class="btn line" data-act="home" style="margin-top:10px">回首页（重新开始）</button>'+
+      '<div class="foot">'+T.intro.note+'</div>'
+    );
+  }
+
+  /* ---------------- quiz ---------------- */
+  function quiz(){
+    var q = cur();
+    var n = st.i + 1;
+    var pct = Math.round(st.i / total() * 100);
+    var body = q.o ? scenOptions(q) : scaleOptions(q);
+    render(
+      '<div class="qhead"><div class="pbar"><i style="width:'+pct+'%"></i></div><div class="qno">'+n+' / '+total()+'</div></div>'+
+      '<p class="qtext">'+q.q+'</p>'+
+      '<ul class="opts">'+body+'</ul>'+
+      '<div class="qfoot">'+
+        '<button class="linkbtn" data-act="prev" '+(st.i===0?'disabled':'')+'>← 上一题</button>'+
+        '<button class="linkbtn" data-act="home">回首页</button>'+
+      '</div>'
+    );
+    Array.prototype.forEach.call(app.querySelectorAll('.opt'), function(b){
+      b.addEventListener('click', function(){
+        var idx = +b.getAttribute('data-opt');
+        st.ans[st.i] = idx;
+        write(st);
+        if (st.i < total()-1){ st.i++; write(st); }
+        else { st.done = true; write(st); }
+        setTimeout(function(){
+          if (st.done) result(); else quiz();
+        }, 130);
+      });
+    });
+  }
+  function scaleOptions(q){
+    var cur = st.ans[st.i];
+    return LIKERT.map(function(t,i){
+      return '<li><button class="opt '+(cur===i?'on':'')+'" data-opt="'+i+'"><span class="idx">'+String.fromCharCode(65+i)+'</span><span>'+t+'</span></button></li>';
+    }).join('');
+  }
+  function scenOptions(q){
+    var cur = st.ans[st.i];
+    return q.o.map(function(op,i){
+      return '<li><button class="opt '+(cur===i?'on':'')+'" data-opt="'+i+'"><span class="idx">'+String.fromCharCode(65+i)+'</span><span>'+op.t+'</span></button></li>';
+    }).join('');
+  }
+  function cur(){
+    if (st.i < T.scale.length){
+      var it = T.scale[st.i];
+      return { q: it[0], d: it[1], idx: st.i };
+    }
+    return T.scen[st.i - T.scale.length];
+  }
+
+  /* ---------------- scoring ---------------- */
+  function compute(){
+    var n = T.dims.length;
+    var got = [], max = [];
+    for (var i=0;i<n;i++){ got.push(0); max.push(0); }
+    for (var j=0;j<T.scale.length;j++){
+      var d = T.scale[j][1];
+      max[d] += 4;
+      got[d] += (st.ans[j] || 0);
+    }
+    for (var k=0;k<T.scen.length;k++){
+      var item = T.scen[k];
+      var pick = st.ans[T.scale.length + k];
+      if (typeof pick !== 'number' || pick < 0 || pick >= item.o.length) pick = 0;
+      for (var d2=0; d2<n; d2++){
+        var best = 0;
+        for (var o=0;o<item.o.length;o++){
+          var v = valOf(item.o[o].p, d2);
+          if (v > best) best = v;
+        }
+        max[d2] += best;
+        got[d2] += valOf(item.o[pick].p, d2);
+      }
+    }
+    var pct = [];
+    for (var m=0;m<n;m++){ pct.push(max[m] ? Math.round(got[m]/max[m]*100) : 0); }
+    var sum = 0;
+    for (var z=0;z<n;z++) sum += pct[z];
+    return { pct: pct, overall: Math.round(sum/n) };
+  }
+  function valOf(pairs, d){
+    for (var i=0;i<pairs.length;i++){ if (pairs[i][0] === d) return pairs[i][1]; }
+    return 0;
+  }
+
+  /* ---------------- type picking ---------------- */
+  function pickType(r){
+    var n = r.pct.length, top = 0, i;
+    for (i=1;i<n;i++){ if (r.pct[i] > r.pct[top]) top = i; }
+    if (T.rule === 'attachment'){
+      var close = r.pct[0], anx = r.pct[1], avoid = Math.max(r.pct[2], r.pct[3]);
+      if (anx >= 55 && avoid >= 50) return 3;
+      if (anx >= 55) return 1;
+      if (avoid >= 50 || close < 40) return 2;
+      return 0;
+    }
+    return top;
+  }
+  function intensityOf(r){
+    var m = 0;
+    for (var i=0;i<r.pct.length;i++){ if (r.pct[i] > m) m = r.pct[i]; }
+    return m >= 72 ? '表现很明显' : (m >= 56 ? '表现比较明显' : '有一点，但不严重');
+  }
+
+  /* ---------------- result ---------------- */
+  function result(){
+    var r = compute();
+    var top = pickType(r), bot = 0;
+    for (var i=1;i<r.pct.length;i++){
+      if (r.pct[i] < r.pct[bot]) bot = i;
+    }
+    var name, tag, desc, tips, strength;
+
+    if (T.mode === 'type'){
+      var t = T.types[top];
+      name = t.name; tag = t.tag; desc = t.desc; tips = t.tips;
+      strength = intensityOf(r);
+    } else {
+      var lv = T.levels[0];
+      for (var q=0;q<T.levels.length;q++){
+        if (r.overall >= T.levels[q].min && r.overall <= T.levels[q].max){ lv = T.levels[q]; break; }
+      }
+      name = lv.name; tag = lv.tag; desc = lv.desc; tips = lv.tips;
+      strength = null;
+    }
+
+    var bars = T.dims.map(function(d, i){
+      return '<div class="bar-row"><div class="bar-label"><b>'+d.n+'</b><span>'+r.pct[i]+'</span></div><div class="bar"><i data-w="'+r.pct[i]+'"></i></div></div>';
+    }).join('');
+
+    var mainNote = T.mode === 'type'
+      ? T.dimNote[top].h
+      : '';
+    var tipHtml = tips.map(function(x){ return '<li>'+x+'</li>'; }).join('');
+
+    render(
+      '<div class="topbar"><div class="brand"><span class="dotmark"></span><span>'+BRAND+'</span></div><span>'+TAG+'</span></div>'+
+      '<div class="rtop"><div class="rkicker">测 试 结 果</div><div class="rtitle">'+T.title+'</div>'+
+        '<div class="rname">'+name+'</div><span class="rtag">'+tag+'</span></div>'+
+      '<p class="rdesc">'+desc+'</p>'+
+      (mainNote ? '<div class="sec"><div class="sech">他 的 主 要 特 征</div><div class="note">'+mainNote+'</div></div>' : '')+
+      '<div class="sec"><div class="sech">四 维 得 分'+(strength?' · '+strength:'')+'</div>'+bars+'</div>'+
+      '<div class="sec"><div class="sech">另 外 需 要 注 意</div><div class="note">'+T.dimNote[bot].l+'</div></div>'+
+      '<div class="sec"><div class="sech">接 下 来 可 以 这 样 做</div><ul class="tips">'+tipHtml+'</ul></div>'+
+      '<div class="btnrow" style="margin-top:38px"><button class="btn line" data-act="card">保存结果图</button><button class="btn" data-act="again">再测一次 ↻</button></div>'+
+      '<button class="btn ghost" data-act="home">回到首页</button>'+
+      '<div class="foot">'+T.intro.note+'</div>'
+    );
+
+    setTimeout(function(){
+      Array.prototype.forEach.call(app.querySelectorAll('.bar i'), function(el){
+        el.style.width = el.getAttribute('data-w') + '%';
+      });
+    }, 60);
+
+    window.__R = r;
+  }
+
+  /* ---------------- share card ---------------- */
+  function card(){
+    var r = window.__R; if (!r) return;
+    var top = pickType(r);
+    var name, tag, desc;
+    if (T.mode === 'type'){
+      var t = T.types[top]; name=t.name; tag=t.tag; desc=t.desc;
+    } else {
+      var lv = T.levels[0];
+      for (var q=0;q<T.levels.length;q++){ if (r.overall>=T.levels[q].min && r.overall<=T.levels[q].max){ lv=T.levels[q]; break; } }
+      name=lv.name; tag=lv.tag; desc=lv.desc;
+    }
+
+    var W=750, H=1260, c=document.createElement('canvas');
+    c.width=W; c.height=H;
+    var g=c.getContext('2d');
+    g.fillStyle='#ffffff'; g.fillRect(0,0,W,H);
+    g.fillStyle=T.accent; g.fillRect(0,0,W,12);
+
+    function wrap(text, x, y, maxW, lh, font, color){
+      g.font=font; g.fillStyle=color;
+      var line='', lines=[];
+      for (var i=0;i<text.length;i++){
+        var test=line+text[i];
+        if (g.measureText(test).width>maxW){ lines.push(line); line=text[i]; }
+        else line=test;
+      }
+      lines.push(line);
+      lines.forEach(function(l,i){ g.fillText(l, x, y+i*lh); });
+      return y + lines.length*lh;
+    }
+
+    g.fillStyle=T.accent; g.font='500 26px "PingFang SC","Microsoft YaHei",sans-serif';
+    g.fillText('关 系 自 测', 60, 84);
+
+    var y = wrap(T.title, 60, 152, W-120, 56, '600 42px "PingFang SC","Microsoft YaHei",sans-serif', '#79827c');
+
+    y = Math.max(y, 300);
+    var nm = '700 84px "PingFang SC","Microsoft YaHei",sans-serif';
+    g.font=nm;
+    if (g.measureText(name).width > W-120){
+      nm = '700 62px "PingFang SC","Microsoft YaHei",sans-serif'; g.font=nm;
+    }
+    g.fillStyle=T.accent; g.fillText(name, 60, 360);
+
+    g.fillStyle='rgba(0,0,0,.06)'; g.fillRect(60, 420, W-120, 56);
+    g.fillStyle=T.accent; g.font='400 26px "PingFang SC","Microsoft YaHei",sans-serif';
+    g.fillText(tag, 82, 456);
+
+    y = wrap(desc.slice(0,100), 60, 540, W-120, 46, '400 26px "PingFang SC","Microsoft YaHei",sans-serif', '#3a423d');
+
+    var by = Math.max(y+30, 700);
+    T.dims.forEach(function(d,i){
+      g.fillStyle='#3a423d'; g.font='400 26px "PingFang SC","Microsoft YaHei",sans-serif';
+      g.fillText(d.n, 60, by);
+      g.fillStyle='#9aa29c'; g.textAlign='right';
+      g.fillText(r.pct[i]+'', W-60, by); g.textAlign='left';
+      g.fillStyle='#eceee9'; g.fillRect(60, by+16, W-120, 12);
+      g.fillStyle=T.accent; g.fillRect(60, by+16, (W-120)*r.pct[i]/100, 12);
+      by += 80;
+    });
+
+    g.fillStyle='#b3b9b3'; g.font='400 21px "PingFang SC","Microsoft YaHei",sans-serif';
+    g.fillText('仅供自我参考 · 不构成心理诊断', 60, H-54);
+    g.textAlign='right'; g.fillText(T.title, W-60, H-54); g.textAlign='left';
+
+    var ov=document.createElement('div'); ov.className='ov';
+    ov.innerHTML='<button class="ovclose" data-act="close">×</button><img src="'+c.toDataURL('image/png')+'" alt="结果图"><div class="ovtip">长按图片保存到相册</div>';
+    document.body.appendChild(ov);
+  }
+
+  /* ---------------- flow ---------------- */
+  function start(){ st={i:0,ans:[],done:false}; write(st); quiz(); }
+  function home(){ wipe(); st=null; cover(); }
+  function again(){ wipe(); start(); }
+  function boot(){
+    try {
+      var s = read();
+      if (s && s.done){ st = s; result(); return; }
+      if (s && s.ans && s.ans.length > 0 && s.i > 0){ st = s; resume(s); return; }
+    } catch (e) {
+      wipe(); st = null;
+    }
+    cover();
+  }
+
+  app.addEventListener('click', function(e){
+    var el = e.target.closest('[data-act]');
+    if (!el) return;
+    var a = el.getAttribute('data-act');
+    if (a==='start') start();
+    else if (a==='intro') intro();
+    else if (a==='resume') quiz();
+    else if (a==='home') home();
+    else if (a==='again') again();
+    else if (a==='card') card();
+    else if (a==='prev'){ if (st.i>0){ st.i--; write(st); quiz(); } }
+  });
+  document.addEventListener('click', function(e){
+    var c = e.target.closest('[data-act="close"]');
+    if (c) { var ov=c.closest('.ov'); if (ov) ov.remove(); }
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>
